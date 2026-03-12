@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2563eb">
+<meta name="description" content="Sistema de limpieza escolar UPA Tlautla">
+<title>Clean-Ka UPA</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- PUSH BANNER IN-APP -->
+<div class="push-banner" id="pushBanner">
+  <div class="push-banner-icon">🔔</div>
+  <div>
+    <div class="push-banner-title" id="pbTitle">Notificación</div>
+    <div class="push-banner-body" id="pbBody"></div>
+  </div>
+  <div class="push-banner-close" onclick="closePushBanner()">✕</div>
+</div>
+
+<!-- ALERT SYSTEM -->
+<div class="alert-overlay" id="alertOv">
+  <div class="alert-box" id="alertBox">
+    <div class="alert-icon" id="alertIcon">ℹ️</div>
+    <div class="alert-title" id="alertTitle">Título</div>
+    <div class="alert-msg" id="alertMsg">Mensaje</div>
+    <div class="alert-btns">
+      <button class="alert-btn-ok" id="alertOk" onclick="alertOk()">Aceptar</button>
+      <button class="alert-btn-cancel" id="alertCancel" onclick="alertCancel()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+  SCREEN: LOGIN
+══════════════════════════════════════ -->
+<div class="screen show" id="sLogin">
+<div class="auth-bg">
+<div class="auth-card">
+  <div class="logo-center">
+    <!-- GORRIÓN CON ESCOBA SVG -->
+    <svg width="100" height="100" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+      <rect x="86" y="16" width="6" height="82" rx="3" fill="#92400e" transform="rotate(18 86 16)"/>
+      <path d="M97 96 Q112 101 120 113 Q106 106 98 112 Q103 102 97 96Z" fill="#a16207"/>
+      <line x1="103" y1="99" x2="113" y2="115" stroke="#a16207" stroke-width="2.5"/>
+      <line x1="99" y1="104" x2="105" y2="118" stroke="#a16207" stroke-width="2.5"/>
+      <line x1="107" y1="97" x2="118" y2="110" stroke="#a16207" stroke-width="2.5"/>
+      <ellipse cx="54" cy="82" rx="28" ry="8" fill="rgba(0,0,0,.07)"/>
+      <ellipse cx="54" cy="74" rx="26" ry="20" fill="#d97706"/>
+      <ellipse cx="41" cy="76" rx="20" ry="11" fill="#92400e" transform="rotate(-12 41 76)"/>
+      <ellipse cx="59" cy="80" rx="13" ry="10" fill="#fbbf24"/>
+      <ellipse cx="27" cy="78" rx="15" ry="6" fill="#78350f" transform="rotate(18 27 78)"/>
+      <ellipse cx="71" cy="62" rx="8" ry="9" fill="#d97706"/>
+      <circle cx="77" cy="50" r="18" fill="#fbbf24"/>
+      <ellipse cx="83" cy="47" rx="9" ry="7" fill="#92400e" opacity=".35"/>
+      <circle cx="84" cy="46" r="4.5" fill="#1c1917"/>
+      <circle cx="85.5" cy="44.5" r="1.5" fill="white"/>
+      <polygon points="95,49 107,52 95,55" fill="#f59e0b"/>
+      <line x1="57" y1="92" x2="54" y2="104" stroke="#92400e" stroke-width="3" stroke-linecap="round"/>
+      <line x1="54" y1="104" x2="47" y2="108" stroke="#92400e" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="54" y1="104" x2="54" y2="109" stroke="#92400e" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="54" y1="104" x2="61" y2="108" stroke="#92400e" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M63 43 Q77 35 91 43" stroke="#2563eb" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+      <circle cx="77" cy="34" r="9" fill="#2563eb"/>
+      <text x="72" y="39" font-size="9" fill="white" font-family="sans-serif" font-weight="bold">UPA</text>
+    </svg>
+    <div class="app-title">Clean-Ka UPA</div>
+    <div class="app-sub">Sistema de limpieza escolar</div>
+  </div>
+  <div class="fgroup"><label class="flabel">Usuario o correo</label><input class="finput" id="liU" type="text" placeholder="usuario@upatlautla.edu.mx" autocomplete="username"><div class="ferr" id="liUE"></div></div>
+  <div class="fgroup"><label class="flabel">Contraseña</label><input class="finput" id="liP" type="password" placeholder="••••••••" autocomplete="current-password"><div class="ferr" id="liPE"></div></div>
+  <div class="ferr" id="liGE" style="text-align:center;margin-bottom:10px;font-size:.85rem;"></div>
+  <button class="btn btn-blue" onclick="doLogin()">Iniciar sesión</button>
+  <button class="btn btn-outline" onclick="showReg()">Crear cuenta nueva</button>
+  <div class="auth-link">Demo: <span onclick="document.getElementById('liU').value='admin@upatlautla.edu.mx';document.getElementById('liP').value='admin123'">admin@upatlautla.edu.mx / admin123</span></div>
+</div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+  SCREEN: REGISTRO
+══════════════════════════════════════ -->
+<div class="screen" id="sReg">
+<div class="auth-bg">
+<div class="auth-card">
+  <div class="logo-center">
+    <svg width="64" height="64" viewBox="0 0 140 140">
+      <ellipse cx="54" cy="74" rx="26" ry="20" fill="#d97706"/>
+      <circle cx="77" cy="50" r="18" fill="#fbbf24"/>
+      <ellipse cx="41" cy="76" rx="20" ry="11" fill="#92400e" transform="rotate(-12 41 76)"/>
+      <circle cx="84" cy="46" r="4.5" fill="#1c1917"/><circle cx="85.5" cy="44.5" r="1.5" fill="white"/>
+      <polygon points="95,49 107,52 95,55" fill="#f59e0b"/>
+      <rect x="86" y="16" width="6" height="72" rx="3" fill="#92400e" transform="rotate(18 86 16)"/>
+      <circle cx="77" cy="34" r="8" fill="#2563eb"/>
+    </svg>
+    <div class="app-title">Crear cuenta</div>
+  </div>
+  <div class="fgroup"><label class="flabel">Nombre completo</label><input class="finput" id="rN" type="text" placeholder="Tu nombre completo"><div class="ferr" id="rNE"></div></div>
+  <div class="fgroup">
+    <label class="flabel">Correo</label>
+    <input class="finput" id="rE" type="email" placeholder="correo@upatlautla.edu.mx">
+    <div class="ferr" id="rEE"></div>
+    <div class="fhint" id="emailHint" style="display:none;color:#1d4ed8;font-weight:700;"></div>
+  </div>
+  <div class="fgroup"><label class="flabel">Contraseña</label><input class="finput" id="rP" type="password" placeholder="Mínimo 6 caracteres"><div class="ferr" id="rPE"></div></div>
+  <div class="fgroup"><label class="flabel">Confirmar contraseña</label><input class="finput" id="rP2" type="password" placeholder="Repite la contraseña"><div class="ferr" id="rP2E"></div></div>
+  <div class="fgroup">
+    <label class="flabel">Rol</label>
+    <select class="fselect" id="rRol" onchange="onRC()">
+      <option value="">-- Selecciona tu rol --</option>
+      <option value="alumno">Alumno</option>
+      <option value="maestro">Maestro / Docente</option>
+      <option value="intendencia">Personal de intendencia</option>
+    </select>
+    <div class="ferr" id="rRE"></div>
+  </div>
+  <div class="fgroup" id="rGW" style="display:none">
+    <label class="flabel">Tu grupo</label>
+    <select class="fselect" id="rG"><option value="">-- Selecciona grupo --</option></select>
+    <div class="ferr" id="rGE"></div>
+  </div>
+  <button class="btn btn-blue" onclick="doReg()" style="margin-top:4px">Registrarse</button>
+  <button class="btn btn-outline" onclick="showLogin()">Ya tengo cuenta</button>
+  <div class="auth-link" style="font-size:.75rem;color:#64748b;">
+    📌 Maestros y alumnos requieren correo <b style="color:#2563eb">@upatlautla.edu.mx</b>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+  SCREEN: APP PRINCIPAL
+══════════════════════════════════════ -->
+<div class="screen" id="screenApp">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="tb-left">
+      <svg width="34" height="34" viewBox="0 0 140 140">
+        <ellipse cx="54" cy="74" rx="26" ry="20" fill="#d97706"/>
+        <circle cx="77" cy="50" r="18" fill="#fbbf24"/>
+        <ellipse cx="41" cy="76" rx="20" ry="11" fill="#92400e" transform="rotate(-12 41 76)"/>
+        <circle cx="84" cy="46" r="4" fill="#1c1917"/><circle cx="85" cy="44" r="1.5" fill="white"/>
+        <polygon points="95,49 106,52 95,55" fill="#f59e0b"/>
+        <rect x="86" y="16" width="5" height="62" rx="2.5" fill="#92400e" transform="rotate(18 86 16)"/>
+        <circle cx="77" cy="34" r="7" fill="white" opacity=".9"/>
+      </svg>
+      <div>
+        <div class="tb-appname">Clean-Ka UPA</div>
+        <div class="tb-user" id="tbU">—</div>
+      </div>
+    </div>
+    <div class="tb-right">
+      <div class="tb-btn" onclick="goP('notifs')" title="Notificaciones">
+        <svg width="19" height="19" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <div class="ndot" id="ndot"></div>
+      </div>
+      <div class="tb-btn" onclick="goP('perfil')" id="tbLW">
+        <img id="tbLI" src="" alt="" style="display:none;width:28px;height:28px;border-radius:7px;object-fit:contain;">
+        <svg id="tbLD" width="19" height="19" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- OFFLINE BAR -->
+  <div class="offline-bar" id="ofbar">📵 Sin conexión — los datos se guardan localmente</div>
+
+  <!-- PAGES -->
+  <div class="page-wrap">
+
+    <!-- ── HOME ── -->
+    <div class="page show" id="pH">
+      <div class="home-hero">
+        <div class="hero-greeting">¡Bienvenido de vuelta!</div>
+        <div class="hero-name" id="hN">—</div>
+        <div class="hero-role" id="hR">—</div>
+        <div class="hero-logo" id="hLW">
+          <svg width="26" height="26" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        </div>
+      </div>
+      <div class="sec-head">
+        <div><div class="sec-title">🏫 Salones</div><div class="sec-sub" id="sSub">Estado actual</div></div>
+      </div>
+      <div class="leyenda">
+        <span class="chip cl">✅ Limpio</span>
+        <span class="chip cs">🔴 Sucio</span>
+        <span class="chip cp">🔄 En proceso</span>
+        <span class="chip cr">🔍 Revisar</span>
+      </div>
+      <div class="sg" id="sG">
+        <div class="empty" style="grid-column:1/-1">
+          <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <p>Sin salones registrados</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── REPORTES ── -->
+    <div class="page" id="pR">
+      <div class="sec-head" style="margin-bottom:14px;">
+        <div><div class="sec-title">📋 Reportes</div><div class="sec-sub">Historial de incidencias</div></div>
+        <button onclick="openRM()" class="btn-sm btn-blue">+ Nuevo</button>
+      </div>
+      <div class="tabs">
+        <div class="tab act" id="tM" onclick="swRT('mis')">Mis reportes</div>
+        <div class="tab" id="tT" onclick="swRT('todos')" style="display:none">Todos</div>
+      </div>
+      <div id="rL"></div>
+    </div>
+
+    <!-- ── NOTIFICACIONES ── -->
+    <div class="page" id="pN">
+      <div class="sec-head" style="margin-bottom:14px;">
+        <div><div class="sec-title">🔔 Notificaciones</div><div class="sec-sub">Cambios de estado en salones</div></div>
+        <button onclick="clrN()" class="btn-sm" style="background:#fee2e2;color:#dc2626;">Limpiar</button>
+      </div>
+      <div id="nL"></div>
+    </div>
+
+    <!-- ── PERFIL ── -->
+    <div class="page" id="pP">
+      <div class="pt">
+        <div class="pav" id="pAv">U</div>
+        <div class="pname" id="pNm">—</div>
+        <div class="prole" id="pRl">—</div>
+      </div>
+
+      <!-- Logo escuela -->
+      <div style="margin:16px 0 0;">
+        <div class="slabel">Logo de la escuela</div>
+        <div class="lbox" onclick="document.getElementById('lF').click()">
+          <img id="lI" src="" alt="" style="display:none;max-width:140px;max-height:90px;object-fit:contain;margin:0 auto;">
+          <div id="lD">
+            <svg width="34" height="34" fill="none" stroke="#93c5fd" stroke-width="1.5" viewBox="0 0 24 24" style="margin:0 auto 8px;">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+            </svg>
+            <div style="font-size:.78rem;color:var(--gm);font-weight:700;">Toca para subir el logo de la escuela</div>
+          </div>
+        </div>
+        <input type="file" id="lF" accept="image/*" style="display:none" onchange="upLogo(event)">
+      </div>
+
+      <!-- Datos personales -->
+      <div class="ilist">
+        <div class="iitem"><div class="iic"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div><div class="ilabel">NOMBRE</div><div class="ival" id="piN">—</div></div></div>
+        <div class="iitem"><div class="iic"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><div class="ilabel">CORREO</div><div class="ival" id="piE">—</div></div></div>
+        <div class="iitem"><div class="iic"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><div><div class="ilabel">ROL</div><div class="ival" id="piR">—</div></div></div>
+        <div class="iitem" id="piGR" style="display:none"><div class="iic"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><div class="ilabel">GRUPO</div><div class="ival" id="piG">—</div></div></div>
+      </div>
+
+      <!-- HORARIOS DOCENTE (solo maestros) -->
+      <div id="horarioSection" style="display:none;margin-bottom:16px;">
+        <div class="acard">
+          <div class="ahead">
+            <div class="atitle">📅 Mi horario de salones</div>
+            <button onclick="openAddHorario()" class="btn-sm btn-blue">+ Agregar</button>
+          </div>
+          <div id="horarioList" style="padding:8px 0;"></div>
+        </div>
+        <div style="background:var(--gl);border-radius:12px;padding:11px 14px;margin-top:4px;font-size:.77rem;color:#1e40af;font-weight:700;line-height:1.5;">
+          💡 Agrega los salones donde das clase y los días correspondientes para recibir notificaciones en tiempo real cuando cambie el estado ese día.
+        </div>
+      </div>
+
+      <!-- ADMIN SECTION -->
+      <div id="adS" style="display:none;">
+        <div class="acard">
+          <div class="ahead">
+            <div class="atitle">⚙️ Gestión de salones</div>
+            <button onclick="openAS()" class="btn-sm btn-blue">+ Agregar</button>
+          </div>
+          <div id="adSL"></div>
+        </div>
+        <div class="acard">
+          <div class="ahead"><div class="atitle">👥 Usuarios registrados</div></div>
+          <div id="adUL"></div>
+        </div>
+      </div>
+
+      <button class="btn btn-red" onclick="doLogout()" style="margin-top:4px;">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="display:inline;vertical-align:middle;margin-right:6px;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Cerrar sesión
+      </button>
+    </div>
+
+  </div><!-- /page-wrap -->
+
+  <!-- BOTTOM NAV -->
+  <div class="bnav">
+    <div class="bitem act" id="bn0" onclick="goP('home')">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Inicio
+    </div>
+    <div class="bitem" id="bn1" onclick="goP('reportes')">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      Reportes
+    </div>
+    <div class="bitem" id="bn2" onclick="goP('notifs')">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      Avisos
+    </div>
+    <div class="bitem" id="bn3" onclick="goP('perfil')">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Perfil
+    </div>
+  </div>
+
+</div><!-- /screenApp -->
+
+<!-- ══ MODAL: DETALLE SALON ══ -->
+<div class="modal-ov" id="mS" onclick="cM('mS',event)">
+<div class="modal" onclick="sp(event)">
+  <div class="mh"></div>
+  <div class="mt" id="mST">Salón</div>
+  <div style="font-size:.8rem;color:var(--gm);margin-bottom:4px;" id="mSS"></div>
+  <div style="margin-bottom:12px;" id="mSA"></div>
+  <div style="font-weight:800;font-size:.83rem;color:var(--g2);margin-bottom:6px;">Cambiar estado:</div>
+  <div class="estg">
+    <button class="eb ebl" onclick="pickE('limpio')"><svg width="15" height="15" fill="none" stroke="#1e40af" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Limpio</button>
+    <button class="eb ebs" onclick="pickE('sucio')"><svg width="15" height="15" fill="none" stroke="#dc2626" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>Sucio</button>
+    <button class="eb ebp" onclick="pickE('en-proceso')"><svg width="15" height="15" fill="none" stroke="#7c3aed" stroke-width="2" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>En proceso</button>
+    <button class="eb ebr" onclick="pickE('revisar')"><svg width="15" height="15" fill="none" stroke="#0891b2" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Revisar</button>
+  </div>
+  <button class="btn btn-blue" onclick="saveE()">✅ Guardar estado</button>
+  <button class="btn btn-outline" onclick="closeM('mS')">Cancelar</button>
+</div></div>
+
+<!-- ══ MODAL: NUEVO REPORTE ══ -->
+<div class="modal-ov" id="mRP" onclick="cM('mRP',event)">
+<div class="modal" onclick="sp(event)">
+  <div class="mh"></div>
+  <div class="mt">📝 Nuevo Reporte</div>
+  <div class="fgroup"><label class="flabel">Salón a reportar</label><select class="fselect" id="rpS"><option value="">-- Selecciona salón --</option></select><div class="ferr" id="rpSE"></div></div>
+  <div class="fgroup"><label class="flabel">Descripción del problema</label><textarea class="finput" id="rpD" rows="3" placeholder="Describe brevemente la situación..." style="resize:none;"></textarea><div class="ferr" id="rpDE"></div></div>
+  <div class="fgroup">
+    <label class="flabel">Foto evidencia (opcional)</label>
+    <div class="cbox" onclick="document.getElementById('rpFI').click()">
+      <svg width="34" height="34" fill="none" stroke="#93c5fd" stroke-width="1.5" viewBox="0 0 24 24" style="margin:0 auto 6px;"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      <div style="font-size:.78rem;color:var(--gm);font-weight:700;">📷 Toca para agregar foto o tomarla</div>
+      <img id="rpFP" class="cprev" style="display:none;" alt="">
+    </div>
+    <input type="file" id="rpFI" accept="image/*" capture="environment" style="display:none" onchange="hFoto(event)">
+  </div>
+  <div style="background:var(--gl);border-radius:10px;padding:10px 13px;margin-bottom:12px;font-size:.76rem;color:#1e40af;font-weight:700;">🕐 La fecha y hora se registran automáticamente al enviar</div>
+  <button class="btn btn-blue" onclick="saveRP()">Enviar reporte</button>
+  <button class="btn btn-outline" onclick="closeM('mRP')">Cancelar</button>
+</div></div>
+
+<!-- ══ MODAL: AGREGAR SALON (ADMIN) ══ -->
+<div class="modal-ov center" id="mAS" onclick="cM('mAS',event)">
+<div class="modal cm" onclick="sp(event)">
+  <div class="mt">🏫 Agregar Salón</div>
+  <div class="fgroup"><label class="flabel">Nombre del salón</label><input class="finput" id="asN" type="text" placeholder="Ej: Salón A-101"><div class="ferr" id="asNE"></div></div>
+  <div class="fgroup"><label class="flabel">Grupo asignado</label><input class="finput" id="asGr" type="text" placeholder="Ej: 3°A Ing. Sistemas"><div class="ferr" id="asGrE"></div></div>
+  <div class="fgroup"><label class="flabel">Edificio / Área</label><input class="finput" id="asEd" type="text" placeholder="Ej: Edificio B, Planta Alta"></div>
+  <button class="btn btn-blue" onclick="svAS()">Agregar salón</button>
+  <button class="btn btn-outline" onclick="closeM('mAS')">Cancelar</button>
+</div></div>
+
+<!-- ══ MODAL: HORARIO DOCENTE ══ -->
+<div class="modal-ov" id="mHorario" onclick="cM('mHorario',event)">
+<div class="modal" onclick="sp(event)">
+  <div class="mh"></div>
+  <div class="mt">📅 Asignar salón a mi horario</div>
+  <div class="fgroup"><label class="flabel">Salón</label><select class="fselect" id="hSalonSel"><option value="">-- Selecciona salón --</option></select><div class="ferr" id="hSalonE"></div></div>
+  <div class="fgroup">
+    <label class="flabel">Días de clase</label>
+    <div class="dias-grid" id="diasBtns"></div>
+    <div class="ferr" id="hDiasE"></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+    <div class="fgroup"><label class="flabel">Hora inicio</label><input class="finput" id="hInicio" type="time" value="07:00"></div>
+    <div class="fgroup"><label class="flabel">Hora fin</label><input class="finput" id="hFin" type="time" value="09:00"></div>
+  </div>
+  <div style="background:var(--gl);border-radius:10px;padding:10px 13px;margin-bottom:12px;font-size:.76rem;color:#1e40af;font-weight:700;">
+    🔔 Recibirás notificaciones en tiempo real de este salón los días y horas seleccionadas.
+  </div>
+  <button class="btn btn-blue" onclick="saveHorario()">Guardar en mi horario</button>
+  <button class="btn btn-outline" onclick="closeM('mHorario')">Cancelar</button>
+</div></div>
+
+<!-- ══ MODAL: VER IMAGEN ══ -->
+<div class="modal-ov center" id="mIM" onclick="closeM('mIM')" style="background:rgba(0,0,0,.88);">
+<div onclick="sp(event)" style="max-width:94vw;position:relative;">
+  <img id="mIMS" src="" alt="" style="max-width:90vw;max-height:84vh;border-radius:14px;display:block;">
+  <button onclick="closeM('mIM')" style="position:absolute;top:-12px;right:-12px;width:32px;height:32px;border-radius:50%;background:white;color:#0f172a;font-size:1rem;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.3);">✕</button>
+</div></div>
+
+<script src="./app.js"></script>
+</body>
+</html>
